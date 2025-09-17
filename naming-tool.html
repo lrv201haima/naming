@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中文取名神器 - 专业起名服务</title>
+    <meta name="description" content="专业的中文取名神器，结合五行八字、诗词典故、寓意解析，为您的宝宝起一个好名字">
+    <link rel="stylesheet" href="naming-styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部介绍 -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">🌟 中文取名神器</h1>
+                <p class="subtitle">结合传统文化与现代审美，为您精心挑选每一个好名字</p>
+                <div class="features">
+                    <span class="feature-tag">✨ 五行配对</span>
+                    <span class="feature-tag">📚 诗词典故</span>
+                    <span class="feature-tag">🎯 寓意深刻</span>
+                    <span class="feature-tag">🔮 专业评分</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- 输入表单区域 -->
+        <section class="input-section">
+            <div class="form-card">
+                <h2 class="section-title">基本信息</h2>
+                <form id="namingForm" class="naming-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="surname">姓氏 *</label>
+                            <input type="text" id="surname" name="surname" placeholder="请输入姓氏" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="gender">性别 *</label>
+                            <select id="gender" name="gender" required>
+                                <option value="">请选择</option>
+                                <option value="male">男孩</option>
+                                <option value="female">女孩</option>
+                                <option value="neutral">中性</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="birthDate">出生日期</label>
+                            <input type="date" id="birthDate" name="birthDate">
+                        </div>
+                        <div class="form-group">
+                            <label for="birthTime">出生时间</label>
+                            <input type="time" id="birthTime" name="birthTime">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="requirements">特殊要求</label>
+                        <textarea id="requirements" name="requirements" placeholder="例如：希望名字有文雅的感觉，避免生僻字，寓意健康平安..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>取名方式</label>
+                        <div class="naming-modes">
+                            <label class="mode-option">
+                                <input type="checkbox" name="modes" value="traditional" checked>
+                                <span class="mode-label">传统五行</span>
+                            </label>
+                            <label class="mode-option">
+                                <input type="checkbox" name="modes" value="poetry">
+                                <span class="mode-label">诗词典故</span>
+                            </label>
+                            <label class="mode-option">
+                                <input type="checkbox" name="modes" value="meaning">
+                                <span class="mode-label">寓意取名</span>
+                            </label>
+                            <label class="mode-option">
+                                <input type="checkbox" name="modes" value="modern">
+                                <span class="mode-label">现代时尚</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="generate-btn">
+                        <span class="btn-icon">🎭</span>
+                        开始取名
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- 加载状态 -->
+        <section class="loading-section" id="loadingSection" style="display: none;">
+            <div class="loading-card">
+                <div class="loading-animation">
+                    <div class="loading-circle"></div>
+                    <div class="loading-circle"></div>
+                    <div class="loading-circle"></div>
+                </div>
+                <p class="loading-text">正在为您精心挑选好名字...</p>
+                <div class="loading-steps">
+                    <div class="step active">分析五行属性</div>
+                    <div class="step">匹配字库典故</div>
+                    <div class="step">计算名字评分</div>
+                    <div class="step">生成推荐结果</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 结果展示区域 -->
+        <section class="results-section" id="resultsSection" style="display: none;">
+            <h2 class="section-title">为您推荐的好名字</h2>
+            <div class="results-container" id="resultsContainer">
+                <!-- 结果将通过JavaScript动态生成 -->
+            </div>
+
+            <div class="action-buttons">
+                <button type="button" class="secondary-btn" onclick="generateMore()">
+                    <span class="btn-icon">🔄</span>
+                    再来一批
+                </button>
+                <button type="button" class="primary-btn" onclick="contactExpert()">
+                    <span class="btn-icon">👨‍🎓</span>
+                    专家定制
+                </button>
+            </div>
+        </section>
+
+        <!-- 服务介绍 -->
+        <section class="services-section">
+            <div class="services-card">
+                <h2 class="section-title">专业取名服务</h2>
+                <div class="services-grid">
+                    <div class="service-item">
+                        <div class="service-icon">🎯</div>
+                        <h3>个性化定制</h3>
+                        <p>根据宝宝生辰八字、家庭背景，量身定制专属好名</p>
+                    </div>
+                    <div class="service-item">
+                        <div class="service-icon">📖</div>
+                        <h3>文化内涵</h3>
+                        <p>深度挖掘汉字文化，每个名字都有深刻寓意</p>
+                    </div>
+                    <div class="service-item">
+                        <div class="service-icon">⚡</div>
+                        <h3>快速出稿</h3>
+                        <p>专业团队，24小时内交付满意作品</p>
+                    </div>
+                    <div class="service-item">
+                        <div class="service-icon">🔒</div>
+                        <h3>满意保证</h3>
+                        <p>不满意免费重做，直到您满意为止</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 联系方式 -->
+        <section class="contact-section">
+            <div class="contact-card">
+                <h2 class="section-title">联系我们</h2>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">💬</div>
+                        <div class="contact-details">
+                            <h3>微信咨询</h3>
+                            <p>naming-expert</p>
+                            <small>添加微信获取专业取名服务</small>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📱</div>
+                        <div class="contact-details">
+                            <h3>电话咨询</h3>
+                            <p>400-123-4567</p>
+                            <small>工作时间：9:00-21:00</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pricing-info">
+                    <h3>服务价格</h3>
+                    <div class="pricing-grid">
+                        <div class="pricing-item">
+                            <div class="price">免费</div>
+                            <div class="service">在线体验</div>
+                        </div>
+                        <div class="pricing-item">
+                            <div class="price">￥88</div>
+                            <div class="service">专业取名</div>
+                        </div>
+                        <div class="pricing-item">
+                            <div class="price">￥188</div>
+                            <div class="service">精品定制</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2024 中文取名神器 - 让每个名字都有故事</p>
+    </footer>
+
+    <script src="naming-script.js"></script>
+</body>
+</html>
